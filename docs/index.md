@@ -1,40 +1,40 @@
-# Welcome to TrueLink
+# TrueLink Documentation
 
-TrueLink is a Python library for resolving media URLs to direct download links from various file hosting services. It's built with `asyncio` to handle multiple requests efficiently and provides a simple, intuitive API for developers.
+Welcome to the TrueLink documentation. TrueLink is a Python library for resolving media URLs to direct download links from various file hosting services.
 
-## Key Features
+## Categories of Supported Sites
 
-- **Asynchronous by Design**: Leverages `async/await` syntax for high-performance, non-blocking I/O.
-- **Extensible Provider Support**: Easily extendable to support new file hosting services.
-- **Robust Error Handling**: Catches common exceptions and provides informative error messages.
-- **URL Validation**: Pre-validates URLs to ensure they are supported before processing.
-- **Type-Safe**: Fully type-hinted for a better development experience.
-- **Caching**: Built-in caching for faster resolution of repeated requests.
+TrueLink organizes its resolvers into four main categories:
 
-## Supported Sites
+### 1. Shorteners
+Resolvers for link shortening services like `linkvertise.com`, `gplinks.com`, `droplink.co`, `ouo.io`, and many more.
 
-TrueLink supports a growing list of file hosting services. The table below provides an overview of the currently supported sites and their status.
+### 2. File Sharers
+Resolvers for file hosting services like `terabox.com`, `mediafire.com`, `gdtot.com`, `filepress.fun`, `gofile.io`, etc.
 
-### Working
-- [x] buzzheavier
-- [x] 1fichier
-- [x] fuckingfast
-- [x] gofile
-- [x] linkbox
-- [x] lulacloud
-- [x] mediafile (size parsing left)
-- [x] mediafire
-- [x] pixeldrain
-- [x] streamtape
-- [x] terabox
-- [x] tmpsend
-- [x] uploadee
-- [x] yandexlink
-- [x] ranoz
-- [ ] swisstransfer
-- [ ] onedrive
-- [ ] pcloud
+### 3. Direct Link Generators
+Resolvers for sites that host media directly or provide direct paths like `streamtape.com`, `fuckingfast.co`, etc.
 
-## Disclaimer
+### 4. Site Scrapers
+Advanced resolvers that can scrape entire pages for download links, such as `cinevood.com`, `kayoanime.com`, and `1tamilmv`.
 
-This project is intended for educational and personal use only. Downloading content using this tool must comply with the terms of service of the respective websites. The developer is not responsible for any misuse or illegal activity involving this software. Use at your own risk.
+## Quick Start
+
+```python
+import asyncio
+from truelink import TrueLinkResolver
+
+async def main():
+    resolver = TrueLinkResolver()
+    url = "https://mediafire.com/..."
+
+    try:
+        result = await resolver.resolve(url)
+        print(result)
+    except Exception as e:
+        print(f"Error: {e}")
+
+asyncio.run(main())
+```
+
+See the navigation for more detailed information.

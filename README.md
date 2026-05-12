@@ -9,10 +9,10 @@ A Python library for resolving media URLs to direct download links from various 
 
 - **Asynchronous**: Built with `async/await` for efficient handling of multiple requests.
 - **Easy to use**: Simple API with intuitive method names.
-- **Extensible**: Support for multiple file hosting platforms.
+- **Categorized Resolvers**: Support for Shorteners, File Sharers, Direct Link Generators, and Site Scrapers.
+- **Extensive Coverage**: Support for 180+ domains.
 - **Caching**: Built-in caching for faster resolution of repeated requests.
 - **Error handling**: Robust error handling for various edge cases.
-- **URL validation**: Built-in URL validation before processing.
 - **Type-hinted**: Fully type-hinted codebase for better readability and maintainability.
 
 ## Installation
