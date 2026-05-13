@@ -1,23 +1,11 @@
-"""Resolver for urlspay.com URLs."""
-
 from __future__ import annotations
-
-from typing import ClassVar
-
+from truelink.resolvers.base import BaseResolver
 from truelink.types import LinkResult
-from .abstract_shortener import AbstractShortenerResolver
+from truelink.resolvers.utils import transcript
 
-class UrlspayComResolver(AbstractShortenerResolver):
-    """Resolver for urlspay.com URLs."""
-
-    DOMAINS: ClassVar[list[str]] = ["urlspay.com"]
-
+class UrlspayComResolver(BaseResolver):
+    DOMAINS = ["urlspay.com"]
     async def resolve(self, url: str) -> LinkResult:
-        """Resolve urlspay.com URL."""
-        bypassed_url = await self.transcript_bypass(
-            url,
-            domain="https://finance.smallinfo.in/",
-            referer="https://tech.filmypoints.in/",
-            wait_time=5
-        )
-        return LinkResult(url=bypassed_url)
+        bypassed_url = await transcript(self.session, url, "https://finance.smallinfo.in/", "https://tech.filmypoints.in/", 5)
+        filename, size, mime_type = await self._fetch_file_details(bypassed_url)
+        return LinkResult(url=bypassed_url, filename=filename, size=size, mime_type=mime_type)

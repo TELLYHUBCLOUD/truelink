@@ -1,23 +1,11 @@
-"""Resolver for droplink.co URLs."""
-
 from __future__ import annotations
-
-from typing import ClassVar
-
+from truelink.resolvers.base import BaseResolver
 from truelink.types import LinkResult
-from .abstract_shortener import AbstractShortenerResolver
+from truelink.resolvers.utils import transcript
 
-class DroplinkCoResolver(AbstractShortenerResolver):
-    """Resolver for droplink.co URLs."""
-
-    DOMAINS: ClassVar[list[str]] = ["droplink.co"]
-
+class DroplinkCoResolver(BaseResolver):
+    DOMAINS = ["droplink.co"]
     async def resolve(self, url: str) -> LinkResult:
-        """Resolve droplink.co URL."""
-        bypassed_url = await self.transcript_bypass(
-            url,
-            domain="https://droplink.co/",
-            referer="https://yoshare.net/",
-            wait_time=3.1
-        )
-        return LinkResult(url=bypassed_url)
+        bypassed_url = await transcript(self.session, url, "https://droplink.co/", "https://yoshare.net/", 3.1)
+        filename, size, mime_type = await self._fetch_file_details(bypassed_url)
+        return LinkResult(url=bypassed_url, filename=filename, size=size, mime_type=mime_type)

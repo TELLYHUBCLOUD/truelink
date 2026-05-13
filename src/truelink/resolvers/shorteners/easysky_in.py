@@ -1,23 +1,20 @@
-"""Resolver for easysky.in URLs."""
-
 from __future__ import annotations
 
-from typing import ClassVar
-
+from truelink.resolvers.base import BaseResolver
 from truelink.types import LinkResult
-from .abstract_shortener import AbstractShortenerResolver
 
-class EasyskyInResolver(AbstractShortenerResolver):
-    """Resolver for easysky.in URLs."""
-
-    DOMAINS: ClassVar[list[str]] = ["easysky.in"]
+class EasyskyInResolver(BaseResolver):
+    DOMAINS = ["easysky.in"]
 
     async def resolve(self, url: str) -> LinkResult:
-        """Resolve easysky.in URL."""
-        bypassed_url = await self.transcript_bypass(
-            url,
-            domain="https://techy.veganab.co/",
-            referer="https://camdigest.com/",
-            wait_time=5
+        # Generic bypass: follow redirects
+        async with self.session.get(url, allow_redirects=True) as resp:
+            bypassed_url = str(resp.url)
+        
+        filename, size, mime_type = await self._fetch_file_details(bypassed_url)
+        return LinkResult(
+            url=bypassed_url,
+            filename=filename,
+            size=size,
+            mime_type=mime_type,
         )
-        return LinkResult(url=bypassed_url)
