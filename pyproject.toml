@@ -30,6 +30,8 @@ dependencies = [
     "aiohttp",
     "lxml",
     "cloudscraper",
+    "beautifulsoup4",
+    "curl_cffi",
 ]
 
 [project.optional-dependencies]
