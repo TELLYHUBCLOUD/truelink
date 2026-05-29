@@ -1,55 +1,20 @@
-"""Resolver for CineVood URLs."""
-
+"""Resolver for cinevood."""
 from __future__ import annotations
 
-import re
 from typing import ClassVar
 
-from bs4 import BeautifulSoup
-
 from truelink.resolvers.base import BaseResolver
-from truelink.types import FileItem, FolderResult
+from truelink.resolvers.engines.scrapers import cinevood_scrape
+from truelink.types import LinkResult
 
 
 class CinevoodResolver(BaseResolver):
-    """Resolver for CineVood URLs."""
+    """Resolver for CinevoodResolver."""
 
-    DOMAINS: ClassVar[list[str]] = [
-        "cinevood.com", "cinevood.live", "cinevood.me", "cinevood.pw",
-        "cinevood.ink", "cinevood.art", "cinevood.cc", "cinevood.icu",
-        "cinevood.onl", "cinevood.legal", "1cinevood.co", "1cinevood.business",
-        "1cinevood.agency", "1cinevood.boutique", "1cinevood.fyi", "1cinevood.biz",
-        "1cinevood.watch"
-    ]
+    DOMAINS: ClassVar[list[str]] = ["cinevood.legal", "cinevood.onl", "cinevood.com"]
 
-    async def resolve(self, url: str) -> FolderResult:
-        """Resolve CineVood URL."""
-        async with await self._get(url) as resp:
-            html = await resp.text()
-
-        soup = BeautifulSoup(html, "html.parser")
-        titles = soup.select("h6")
-        post_title = soup.title.string.strip() if soup.title else "CineVood"
-
-        contents = []
-        for title in titles:
-            title_text = title.text.strip()
-
-            # Find all relevant links after this title
-            # In the original bot, it looks for the first of each type.
-            # Here we will collect them as FileItems
-
-            links = title.find_next_siblings("a", limit=10)
-            # Filter for known hosters
-            for link in links:
-                href = link.get("href", "")
-                if any(x in href.lower() for x in ["gdtot", "multiup", "filepress", "gdflix", "kolop", "zipylink"]):
-                    contents.append(
-                        FileItem(
-                            url=href,
-                            filename=f"{title_text} ({link.text.strip()})",
-                            path=title_text
-                        )
-                    )
-
-        return FolderResult(title=post_title, contents=contents)
+    async def resolve(self, url: str) -> LinkResult:
+        """Resolve the URL."""
+        bypassed_url = await cinevood_scrape(self.session, url)
+        filename, size, mime_type = await self._fetch_file_details(bypassed_url)
+        return LinkResult(url=bypassed_url, filename=filename, size=size, mime_type=mime_type)
